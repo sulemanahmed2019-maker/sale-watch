@@ -1,0 +1,19 @@
+{
+  "name": "sale-watch-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Android (and iOS) shell around the Sale Watch dashboard",
+  "scripts": {
+    "web": "node scripts/copy-web.mjs",
+    "sync": "npm run web && cap sync android",
+    "apk": "npm run sync && node scripts/android.mjs debug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0"
+  }
+}

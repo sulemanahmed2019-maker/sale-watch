@@ -1,0 +1,15 @@
+{
+  "name": "sale-watch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal sale tracker for clothing brands: scheduled checker, web dashboard, phone app",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node checker/check.mjs",
+    "check:new": "node checker/check.mjs --only-new",
+    "check:publish": "node scripts/check-and-publish.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test checker/test/logic.test.mjs"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "brands": [
+    {
+      "id": "cougar",
+      "name": "Cougar",
+      "url": "https://cougar.com.pk",
+      "feedUrl": "https://cougar-online.myshopify.com"
+    },
+    {
+      "id": "one",
+      "name": "ONE",
+      "url": "https://beoneshopone.com"
+    },
+    {
+      "id": "furor",
+      "name": "Furor",
+      "url": "https://furorjeans.com"
+    },
+    {
+      "id": "outfitters",
+      "name": "Outfitters",
+      "url": "https://outfitters.com.pk"
+    },
+    {
+      "id": "breakout",
+      "name": "Breakout",
+      "url": "https://breakout.com.pk"
+    },
+    {
+      "id": "engine",
+      "name": "Engine",
+      "url": "https://engine.com.pk"
+    },
+    {
+      "id": "charcoal",
+      "name": "Charcoal",
+      "url": "https://charcoal.com.pk"
+    },
+    {
+      "id": "monark",
+      "name": "Monark",
+      "url": "https://monark.com.pk"
+    },
+    {
+      "id": "diners",
+      "name": "Diners",
+      "url": "https://diners.com.pk"
+    },
+    {
+      "id": "edenrobe",
+      "name": "Edenrobe",
+      "url": "https://edenrobe.com"
+    }
+  ]
+}

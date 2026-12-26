@@ -1,0 +1,63 @@
+# Checks the brands a few times a day, saves the result, and publishes the dashboard.
+name: Check sales
+
+on:
+  schedule:
+    # 09:07, 13:07, 18:07 and 22:07 Pakistan time (the times here are UTC).
+    - cron: '7 4,8,13,17 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'checker/**'
+      - '.github/workflows/check.yml'
+      - '!site/data/watchlist.json'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sale-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # A push (for example a brand added from the dashboard) only checks brands that are new.
+      - name: Check brands
+        if: vars.RUN_CHECKS_HERE != 'false'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SALEWATCH_DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: node checker/check.mjs ${{ github.event_name == 'push' && '--only-new' || '' }}
+
+      - name: Save the result
+        run: |
+          git config user.name "sale-watch-bot"
+          git config user.email "sale-watch-bot@users.noreply.github.com"
+          git add site/data
+          if ! git diff --cached --quiet; then
+            git commit -m "Update sale data" --quiet
+            git pull --rebase --quiet
+            git push --quiet
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

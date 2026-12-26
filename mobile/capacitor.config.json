@@ -1,0 +1,6 @@
+{
+  "appId": "pk.salewatch.app",
+  "appName": "Sale Watch",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
